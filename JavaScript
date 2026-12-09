@@ -1,0 +1,44 @@
+// Mobile menu
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+menuBtn.addEventListener('click', () => {
+  navLinks.classList.toggle('show');
+});
+
+// Close menu when link clicked
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => navLinks.classList.remove('show'));
+});
+
+// Gallery filter
+const filterBtns = document.querySelectorAll('.filter');
+const items = document.querySelectorAll('.g-item');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    items.forEach(item => {
+      if (filter === 'all' || item.classList.contains(filter)) {
+        item.style.display = 'block';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  });
+});
+
+// Booking form -> WhatsApp
+document.getElementById('bookingForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  const type = document.getElementById('eventType').value;
+  const date = document.getElementById('date').value;
+  const location = document.getElementById('location').value;
+  const details = document.getElementById('details').value;
+
+  const message = `Hello Royal Priesthood! I want to book an event.%0A%0AName: ${name}%0APhone: ${phone}%0AEvent: ${type}%0ADate: ${date}%0ALocation: ${location}%0ADetails: ${details}`;
+  window.open(`https://wa.me/2348067198868?text=${message}`, '_blank');
+  document.getElementById('formMsg').textContent = "Opening WhatsApp... Your booking is ready to send! ✅";
+});
